@@ -1,0 +1,181 @@
+{
+  "summary": {
+    "total_transactions": 20000,
+    "completed": 19346,
+    "pending": 320,
+    "failed": 334,
+    "failure_rate_pct": 1.67,
+    "unique_customers": 1499,
+    "revenue_eur": 1328922.42,
+    "avg_ticket_eur": 68.69,
+    "first_date": "2026-01-01",
+    "last_date": "2026-12-20"
+  },
+  "categories": [
+    {
+      "category": "groceries",
+      "transactions": 5009,
+      "revenue_eur": 247490.75,
+      "revenue_share_pct": 18.62,
+      "avg_ticket_eur": 49.41
+    },
+    {
+      "category": "travel",
+      "transactions": 762,
+      "revenue_eur": 241696.44,
+      "revenue_share_pct": 18.19,
+      "avg_ticket_eur": 317.19
+    },
+    {
+      "category": "shopping",
+      "transactions": 2493,
+      "revenue_eur": 237730.58,
+      "revenue_share_pct": 17.89,
+      "avg_ticket_eur": 95.36
+    },
+    {
+      "category": "utilities",
+      "transactions": 1624,
+      "revenue_eur": 147045.08,
+      "revenue_share_pct": 11.06,
+      "avg_ticket_eur": 90.54
+    },
+    {
+      "category": "education",
+      "transactions": 772,
+      "revenue_eur": 107499.33,
+      "revenue_share_pct": 8.09,
+      "avg_ticket_eur": 139.25
+    },
+    {
+      "category": "restaurants",
+      "transactions": 2283,
+      "revenue_eur": 97619.77,
+      "revenue_share_pct": 7.35,
+      "avg_ticket_eur": 42.76
+    },
+    {
+      "category": "health",
+      "transactions": 1156,
+      "revenue_eur": 80914.22,
+      "revenue_share_pct": 6.09,
+      "avg_ticket_eur": 70.0
+    },
+    {
+      "category": "other",
+      "transactions": 1158,
+      "revenue_eur": 68309.15,
+      "revenue_share_pct": 5.14,
+      "avg_ticket_eur": 58.99
+    },
+    {
+      "category": "transport",
+      "transactions": 2691,
+      "revenue_eur": 58902.62,
+      "revenue_share_pct": 4.43,
+      "avg_ticket_eur": 21.89
+    },
+    {
+      "category": "entertainment",
+      "transactions": 1398,
+      "revenue_eur": 41714.48,
+      "revenue_share_pct": 3.14,
+      "avg_ticket_eur": 29.84
+    }
+  ],
+  "channels": [
+    {
+      "channel": "card",
+      "transactions": 10489,
+      "failure_rate_pct": 1.18,
+      "revenue_eur": 685494.9
+    },
+    {
+      "channel": "mobile",
+      "transactions": 6188,
+      "failure_rate_pct": 2.1,
+      "revenue_eur": 421870.94
+    },
+    {
+      "channel": "online",
+      "transactions": 2315,
+      "failure_rate_pct": 3.41,
+      "revenue_eur": 152108.5
+    },
+    {
+      "channel": "transfer",
+      "transactions": 1008,
+      "failure_rate_pct": 0.1,
+      "revenue_eur": 69448.08
+    }
+  ],
+  "top_customers": [
+    {
+      "customer_id": 5,
+      "transactions": 105,
+      "total_spent_eur": 8689.05,
+      "last_transaction": "2026-12-13"
+    },
+    {
+      "customer_id": 4,
+      "transactions": 94,
+      "total_spent_eur": 7732.39,
+      "last_transaction": "2026-12-19"
+    },
+    {
+      "customer_id": 24,
+      "transactions": 57,
+      "total_spent_eur": 7083.53,
+      "last_transaction": "2026-12-19"
+    },
+    {
+      "customer_id": 12,
+      "transactions": 70,
+      "total_spent_eur": 6952.56,
+      "last_transaction": "2026-12-20"
+    },
+    {
+      "customer_id": 3,
+      "transactions": 90,
+      "total_spent_eur": 6384.52,
+      "last_transaction": "2026-12-20"
+    }
+  ],
+  "last_7_days": [
+    {
+      "date": "2026-12-14",
+      "transactions": 62,
+      "revenue_eur": 3897.96
+    },
+    {
+      "date": "2026-12-15",
+      "transactions": 59,
+      "revenue_eur": 4918.41
+    },
+    {
+      "date": "2026-12-16",
+      "transactions": 48,
+      "revenue_eur": 2752.76
+    },
+    {
+      "date": "2026-12-17",
+      "transactions": 57,
+      "revenue_eur": 4055.73
+    },
+    {
+      "date": "2026-12-18",
+      "transactions": 72,
+      "revenue_eur": 5832.66
+    },
+    {
+      "date": "2026-12-19",
+      "transactions": 88,
+      "revenue_eur": 5829.6
+    },
+    {
+      "date": "2026-12-20",
+      "transactions": 84,
+      "revenue_eur": 5338.93
+    }
+  ]
+}

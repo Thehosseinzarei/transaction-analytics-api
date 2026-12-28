@@ -13,6 +13,7 @@ GET /api/transactions?category=&status=&customer_id=&min_amount=&page=&page_size
 from __future__ import annotations
 
 import json
+import math
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -70,8 +71,10 @@ def route(conn, path: str, qs: dict):
                 min_amount = float(min_amount)
             except ValueError:
                 raise BadRequest("min_amount must be a number")
-            if min_amount < 0:
-                raise BadRequest("min_amount must be >= 0")
+            # float() accepts "nan"/"inf", and NaN slips past a "< 0"
+            # check, only to crash later when converted to cents.
+            if not math.isfinite(min_amount) or min_amount < 0:
+                raise BadRequest("min_amount must be a finite number >= 0")
         return 200, analytics.list_transactions(
             conn,
             category=qs.get("category", [None])[0],

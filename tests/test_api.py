@@ -76,6 +76,15 @@ class AnalyticsTest(unittest.TestCase):
         self.assertEqual(big["total"], 3)                   # 100, 300, 300
 
 
+    def test_list_transactions_rejects_bad_pagination_and_amount(self):
+        for kwargs in ({"page": 0}, {"page_size": 0},
+                       {"min_amount_eur": float("nan")},
+                       {"min_amount_eur": float("inf")},
+                       {"min_amount_eur": -1}):
+            with self.assertRaises(ValueError, msg=str(kwargs)):
+                analytics.list_transactions(self.conn, **kwargs)
+
+
 class GeneratorTest(unittest.TestCase):
     def test_deterministic_and_plausible(self):
         a, b = generate(2_000), generate(2_000)
@@ -125,6 +134,10 @@ class ApiTest(unittest.TestCase):
     def test_bad_params_are_400(self):
         for path in ("/api/transactions?status=bogus",
                      "/api/transactions?page=0",
+                     # float() parses nan/inf; they must be 400, not a crash
+                     "/api/transactions?min_amount=nan",
+                     "/api/transactions?min_amount=inf",
+                     "/api/transactions?min_amount=-5",
                      "/api/daily?limit=abc",
                      "/api/top-customers?limit=999"):
             self.assertEqual(self.get(path)[0], 400, path)

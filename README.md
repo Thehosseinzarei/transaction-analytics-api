@@ -99,14 +99,15 @@ analytics.py      SQL aggregation layer (summary, breakdowns, search)
 generate_data.py  Deterministic synthetic dataset generator
 server.py         REST API (stdlib http.server)
 main.py           Demo: build data, print report, optionally serve
-tests/test_api.py 11 unit + end-to-end HTTP tests
+tests/test_api.py 12 unit + end-to-end HTTP tests
 output/           Generated report.json from the demo run
 ```
 
 ## Tests
 
-11 tests, all passing: KPI correctness (completed-only revenue), category
-shares summing to 100%, channel failure rates, pagination/filtering,
+12 tests, all passing: KPI correctness (completed-only revenue), category
+shares summing to 100%, channel failure rates, pagination/filtering
+(including rejection of non-finite `min_amount` values such as `nan`),
 generator determinism, and end-to-end HTTP checks including `400`/`404`
 handling.
 

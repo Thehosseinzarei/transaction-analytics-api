@@ -5,6 +5,7 @@ converted back to euros only at the edge (API / reports).
 """
 from __future__ import annotations
 
+import math
 import sqlite3
 from pathlib import Path
 
@@ -197,6 +198,12 @@ def list_transactions(
     page_size: int = 50,
 ) -> dict:
     """Filtered, paginated transaction listing (newest first)."""
+    if page < 1 or page_size < 1:
+        raise ValueError("page and page_size must be >= 1")
+    if min_amount_eur is not None and (
+        not math.isfinite(min_amount_eur) or min_amount_eur < 0
+    ):
+        raise ValueError("min_amount_eur must be a finite number >= 0")
     where, params = [], []
     if category:
         where.append("category = ?"); params.append(category)
